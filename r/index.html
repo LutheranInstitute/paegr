@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>æQR · verificar recibo PÆGR</title><meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:#05060a;color:#f3eedf;font:600 14px/1.5 ui-monospace,Menlo,Consolas,monospace;display:flex;flex-direction:column;align-items:center;text-align:center;padding:32px 18px}
+.sq{display:flex;gap:3px;margin-bottom:10px}.sq i{width:12px;height:12px}
+h1{font-weight:200;letter-spacing:.2em;margin:.2em 0}
+#st{font-size:22px;margin:14px 0}.ok{color:#3DDC84}.bad{color:#ff6b5a}
+#ae{color:#00f3ff;word-break:break-all;max-width:560px}
+table{margin:14px auto;border-collapse:collapse;font-size:12px;text-align:left;max-width:560px}td{padding:3px 8px;border-bottom:1px dashed #f3eedf22;word-break:break-all}td:first-child{opacity:.6}
+#q{width:220px;background:#fff;padding:6px;border-radius:4px;margin:10px}#q svg{display:block;width:100%;height:auto}
+p{max-width:520px;font-size:11px;opacity:.7}a{color:inherit}
+</style></head><body>
+<div class="sq" aria-hidden="true"><i style="background:#F2C94C"></i><i style="background:#4C9BE8"></i><i style="background:#3DDC84"></i></div>
+<h1>æQR 📟</h1>
+<div id="st">…</div>
+<div id="ae"></div>
+<table id="t"></table>
+<div id="q" hidden></div>
+<p>Prueba de integridad: el hash SHA-256 se recalcula en tu dispositivo. No es una firma y no se envía nada a ningún servidor (el recibo viaja en el #fragmento).<br>Integrity check computed on your device. Not a signature; nothing is sent to a server.<br><a href="../">PÆGR</a> · MIT · L:// Instituto</p>
+<script src="../qr.js"></script><script src="../paegr.js"></script>
+<script>
+(async()=>{const st=document.getElementById("st");
+ if(!location.hash||location.hash.length<8){st.textContent="sin recibo · no receipt";return}
+ try{const v=await PAEGR.verify(location.href);
+  st.className=v.ok?"ok":"bad";st.textContent=v.ok?"✓ íntegro · intact":"✗ alterado · tampered";
+  document.getElementById("ae").textContent=v.ae;
+  const t=document.getElementById("t");for(const[k,val]of Object.entries(v.receipt)){const tr=t.insertRow();tr.insertCell().textContent=k;tr.insertCell().textContent=typeof val==="object"?JSON.stringify(val):String(val)}
+  const svg=PAEGR.qr ? (typeof qrcode==="function" ? (()=>{const q=qrcode(0,"M");q.addData(location.href,"Byte");q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})})() : null) : null;
+  if(svg){const q=document.getElementById("q");q.innerHTML=svg;q.hidden=false}
+ }catch(e){st.className="bad";st.textContent="✗ recibo ilegible · unreadable"}})();
+</script></body></html>
