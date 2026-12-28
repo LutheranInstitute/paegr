@@ -31,8 +31,8 @@ a{color:inherit}
 <p style="font-size:11px">MIT · L:// Instituto Luterano Latinoamericano · #opensourceware · primer usuario: <a href="https://æl.net/">ORIGIN · æ://🛩️</a><br>Fuente 🐙📜://LutheranInstitute/paegr · Distribución 🤗>_://CommandPrompt/paegr</p>
 <script src="paegr.js"></script>
 <script>
-const P=PAEGR.create(),log=document.getElementById("log");let h=0,t=null,asked=false;
-const show=r=>{const li=document.createElement("li");li.textContent=`${r.uri} · ${r.tier} · ${r.hash.slice(0,16)}…`;log.prepend(li)};
+const P=PAEGR.create({space:"paegr"}),log=document.getElementById("log");let h=0,t=null,asked=false;
+const show=r=>{const li=document.createElement("li");li.textContent=`${r.ae} · ${r.tier}`;log.prepend(li)};
 document.getElementById("info").onclick=async()=>{P.page({from:"agente → TÚ",msg:"Tarea lista. Sin acción requerida."});show(await P.receipt({tier:"æ1",note:"info"}))};
 document.getElementById("ae2").onclick=()=>{asked=true;h=0;P.page({from:"æ2 · agente",msg:"HUMAN://ROOT\nfirma requerida · mantén v|",tier:"ae2",sticky:true})};
 const hb=document.getElementById("hold");
