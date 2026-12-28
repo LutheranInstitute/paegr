@@ -1,7 +1,8 @@
-/*! PÆGR · paegr.js 0.2.0 · agents page the human, the human signs last.
+/*! PÆGR · paegr.js 0.3.0 · agents page the human, the human signs last.
  *  MIT License · © 2026 Yæl Méndez · L:// Instituto Luterano Latinoamericano · #opensourceware
  *  Source: 🐙📜://LutheranInstitute/paegr · Distribution: 🤗>_://CommandPrompt/paegr
  *  No dependencies. One element, one page at a time, SHA-256 receipt chain.
+ *  0.3: æQR — each receipt packs into a verify link + QR (qr.js, MIT © Kazuhiko Arase, optional).
  *  0.2: every receipt carries its æ:/// address (æ:///<space>/receipts/NNN#hash12) and tier (æ0–æ3).
  */
 (function (root) {
@@ -20,6 +21,25 @@
     if (!(root.crypto && crypto.subtle)) return "no-subtle";
     const b = await crypto.subtle.digest("SHA-256", enc.encode(txt));
     return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
+  }
+  const VERIFY = "https://lutheraninstitute.github.io/paegr/r/";
+  const b64u = (str) => btoa(String.fromCharCode(...enc.encode(str))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const unb64u = (s) => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0)));
+  /** core: the receipt as it was hashed (creation key order, without hash/uri/ae) */
+  function core(r) { const c = {}; for (const k of Object.keys(r)) if (k !== "hash" && k !== "uri" && k !== "ae") c[k] = r[k]; return c; }
+  /** link(r, base) → verify URL carrying the receipt in its #fragment (never sent to a server) */
+  function link(r, base = VERIFY) { return base + "#" + b64u(JSON.stringify(Object.assign(core(r), { hash: r.hash }))); }
+  /** verify(linkOrObj) → Promise<{ok, receipt, ae}> · integrity check (SHA-256), not a signature */
+  async function verify(x) {
+    const o = typeof x === "string" ? JSON.parse(unb64u(x.includes("#") ? x.slice(x.indexOf("#") + 1) : x)) : x;
+    const c = core(o); delete c.hash; const h = await sha256(o.prev + "|" + JSON.stringify(c));
+    const nn = String(o.n).padStart(3, "0"); return { ok: h === o.hash, receipt: o, ae: "æ:///" + o.space + "/receipts/" + nn + "#" + String(o.hash).slice(0, 12) };
+  }
+  /** qr(text, cell) → SVG string, or null when qr.js is not loaded */
+  function qr(text, cell = 4) {
+    if (typeof root.qrcode !== "function") return null;
+    const q = root.qrcode(0, "M"); q.addData(unescape(encodeURIComponent(text)), "Byte"); q.make();
+    return q.createSvgTag({ cellSize: cell, margin: 2, scalable: true });
   }
   function create(opts = {}) {
     const o = Object.assign({ beep: true, mount: document.body, space: "paegr", genesis: "PÆGR · GENESIS · HUMAN://ROOT" }, opts);
@@ -67,10 +87,13 @@
       /** æ:/// address of the chain head: æ:///<space>/head#<hash12> */
       get ae() { return head ? "æ:///" + space + "/head#" + head.slice(0, 12) : null; },
       space,
+      /** æQR: verify link and QR SVG for a receipt */
+      link: (r, base) => link(r, base),
+      qr: (r, cell) => qr(link(r), cell),
       el,
       doctrine: "Many agents. One principal.",
     };
     return api;
   }
-  root.PAEGR = { create, version: "0.2.0" };
+  root.PAEGR = { create, verify, link, qr, version: "0.3.0" };
 })(typeof window !== "undefined" ? window : globalThis);
