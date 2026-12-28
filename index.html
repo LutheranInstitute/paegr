@@ -16,6 +16,7 @@ button:hover{border-color:var(--cyan);color:var(--cyan)}
 #log{font-size:11px;color:var(--cyan);max-width:560px;word-break:break-all;text-align:left;list-style:none;padding:0}
 code{color:#f2d16b}
 a{color:inherit}
+#log li{margin:10px 0}#log .qr{width:132px;background:#fff;padding:4px;border-radius:3px;margin-top:4px}#log .qr svg{display:block;width:100%;height:auto}
 </style></head><body>
 <div class="sq" aria-hidden="true"><i style="background:#F2C94C"></i><i style="background:#4C9BE8"></i><i style="background:#3DDC84"></i></div>
 <h1>PÆGR</h1>
@@ -29,10 +30,10 @@ a{color:inherit}
 <ol id="log"></ol>
 <p><code>&lt;script src="paegr.js"&gt;&lt;/script&gt;</code><br><code>const p = PAEGR.create(); p.page({from:"agente", msg:"listo"})</code></p>
 <p style="font-size:11px">MIT · L:// Instituto Luterano Latinoamericano · #opensourceware · primer usuario: <a href="https://æl.net/">ORIGIN · æ://🛩️</a><br>Fuente 🐙📜://LutheranInstitute/paegr · Distribución 🤗>_://CommandPrompt/paegr</p>
-<script src="paegr.js"></script>
+<script src="qr.js"></script><script src="paegr.js"></script>
 <script>
 const P=PAEGR.create({space:"paegr"}),log=document.getElementById("log");let h=0,t=null,asked=false;
-const show=r=>{const li=document.createElement("li");li.textContent=`${r.ae} · ${r.tier}`;log.prepend(li)};
+const show=r=>{const li=document.createElement("li"),a=document.createElement("a");a.href=P.link(r);a.target="_blank";a.rel="noopener";a.textContent=`${r.ae} · ${r.tier}`;li.appendChild(a);const q=document.createElement("div");q.className="qr";q.innerHTML=P.qr(r,3)||"";li.appendChild(q);log.prepend(li)};
 document.getElementById("info").onclick=async()=>{P.page({from:"agente → TÚ",msg:"Tarea lista. Sin acción requerida."});show(await P.receipt({tier:"æ1",note:"info"}))};
 document.getElementById("ae2").onclick=()=>{asked=true;h=0;P.page({from:"æ2 · agente",msg:"HUMAN://ROOT\nfirma requerida · mantén v|",tier:"ae2",sticky:true})};
 const hb=document.getElementById("hold");
