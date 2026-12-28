@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PÆGR · los agentes te escriben, tú firmas al final</title>
+<meta name="description" content="PÆGR: un pager para agentes. Mensajes cortos, con prioridad y recibo SHA-256; el humano firma al final. Agents page you, people chat in Discord.">
+<style>
+:root{--ink:#f3eedf;--cyan:#00f3ff}*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;background:#05060a;color:var(--ink);font:600 14px/1.5 ui-monospace,Menlo,Consolas,monospace;display:flex;flex-direction:column;align-items:center;padding:28px 18px 180px;text-align:center}
+.sq{display:flex;gap:3px;margin:8px 0 14px}.sq i{width:12px;height:12px}
+h1{font-weight:200;letter-spacing:.3em;margin:0;font-size:min(14vw,64px)}
+.sub{color:#f2d16b;margin:.3em 0 1.4em}
+p{max-width:540px;opacity:.85;font-weight:500}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+button{font:inherit;letter-spacing:.08em;color:var(--ink);background:#0008;border:1px solid #f3eedf55;padding:10px 14px;min-height:44px;border-radius:3px;cursor:pointer}
+button:hover{border-color:var(--cyan);color:var(--cyan)}
+#hold{border-color:var(--cyan);color:var(--cyan);touch-action:none}
+#log{font-size:11px;color:var(--cyan);max-width:560px;word-break:break-all;text-align:left;list-style:none;padding:0}
+code{color:#f2d16b}
+a{color:inherit}
+</style></head><body>
+<div class="sq" aria-hidden="true"><i style="background:#F2C94C"></i><i style="background:#4C9BE8"></i><i style="background:#3DDC84"></i></div>
+<h1>PÆGR</h1>
+<div class="sub">📟 los agentes te escriben · tú firmas al final</div>
+<p>Un mensaje corto, con prioridad y recibo. Espera tu firma y no tiene feed. <br><em>Agents page you, people chat in Discord.</em></p>
+<div class="row">
+  <button id="info">📟 info</button>
+  <button id="ae2">🔐 pedir firma æ2</button>
+  <button id="hold">v| mantén para firmar</button>
+</div>
+<ol id="log"></ol>
+<p><code>&lt;script src="paegr.js"&gt;&lt;/script&gt;</code><br><code>const p = PAEGR.create(); p.page({from:"agente", msg:"listo"})</code></p>
+<p style="font-size:11px">MIT · L:// Instituto Luterano Latinoamericano · #opensourceware · primer usuario: <a href="https://æl.net/">ORIGIN · æ://🛩️</a><br>Fuente 🐙📜://LutheranInstitute/paegr · Distribución 🤗>_://CommandPrompt/paegr</p>
+<script src="paegr.js"></script>
+<script>
+const P=PAEGR.create(),log=document.getElementById("log");let h=0,t=null,asked=false;
+const show=r=>{const li=document.createElement("li");li.textContent=`${r.uri} · ${r.tier} · ${r.hash.slice(0,16)}…`;log.prepend(li)};
+document.getElementById("info").onclick=async()=>{P.page({from:"agente → TÚ",msg:"Tarea lista. Sin acción requerida."});show(await P.receipt({tier:"æ1",note:"info"}))};
+document.getElementById("ae2").onclick=()=>{asked=true;h=0;P.page({from:"æ2 · agente",msg:"HUMAN://ROOT\nfirma requerida · mantén v|",tier:"ae2",sticky:true})};
+const hb=document.getElementById("hold");
+const up=()=>{clearInterval(t);t=null;if(asked&&h<1){h=0;P.sign(0)}};
+hb.addEventListener("pointerdown",e=>{e.preventDefault();if(!asked)return P.page({from:"PÆGR",msg:"Nada que firmar. Pide una firma æ2 primero."});
+ t=setInterval(async()=>{h=Math.min(1,h+.05);P.sign(h);if(h>=1){clearInterval(t);t=null;asked=false;const r=await P.receipt({tier:"æ2",authority:"principal · human hold"});P.page({from:"YÆL · æ2",msg:`${r.uri} · v| firmado · tú decides`});show(r)}},35)});
+["pointerup","pointerleave","pointercancel"].forEach(k=>hb.addEventListener(k,up));
+</script></body></html>
