@@ -1,7 +1,8 @@
-/*! PÆGR · paegr.js 0.1.0 · agents page the human, the human signs last.
+/*! PÆGR · paegr.js 0.2.0 · agents page the human, the human signs last.
  *  MIT License · © 2026 Yæl Méndez · L:// Instituto Luterano Latinoamericano · #opensourceware
  *  Source: 🐙📜://LutheranInstitute/paegr · Distribution: 🤗>_://CommandPrompt/paegr
  *  No dependencies. One element, one page at a time, SHA-256 receipt chain.
+ *  0.2: every receipt carries its æ:/// address (æ:///<space>/receipts/NNN#hash12) and tier (æ0–æ3).
  */
 (function (root) {
   "use strict";
@@ -21,7 +22,8 @@
     return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
   }
   function create(opts = {}) {
-    const o = Object.assign({ beep: true, mount: document.body, genesis: "PÆGR · GENESIS · HUMAN://ROOT" }, opts);
+    const o = Object.assign({ beep: true, mount: document.body, space: "paegr", genesis: "PÆGR · GENESIS · HUMAN://ROOT" }, opts);
+    const space = String(o.space).toLowerCase().replace(/[^a-z0-9._-]+/g, "-");
     if (!document.getElementById("paegr-css")) { const s = document.createElement("style"); s.id = "paegr-css"; s.textContent = CSS; document.head.appendChild(s); }
     const el = document.createElement("div"); el.className = "paegr"; el.setAttribute("role", "status"); el.setAttribute("aria-live", "assertive");
     el.innerHTML = '<div class="ph"><span class="pf">📟 PÆGR</span><span class="pt"></span></div><div class="pm"></div><div class="pb" hidden><i></i></div>';
@@ -52,17 +54,23 @@
       /** receipt(payload) → Promise<{n, uri, hash, prev, ...payload}> chained by SHA-256 */
       receipt(payload = {}) {
         return (chain = chain.then(async () => {
-          const r = Object.assign({ n: receipts.length + 1, t: new Date().toISOString() }, payload);
+          const r = Object.assign({ n: receipts.length + 1, tier: "æ1", space, t: new Date().toISOString() }, payload);
           r.prev = head; r.hash = await sha256(head + "|" + JSON.stringify(r)); head = r.hash;
-          r.uri = "📟:///receipts/" + String(r.n).padStart(3, "0"); receipts.push(r); return r;
+          const nn = String(r.n).padStart(3, "0");
+          r.uri = "📟:///receipts/" + nn;                                   // what the human reads
+          r.ae = "æ:///" + space + "/receipts/" + nn + "#" + r.hash.slice(0, 12); // protocol address (æ:///)
+          receipts.push(r); return r;
         }));
       },
       get receipts() { return receipts.slice(); },
       get head() { return head; },
+      /** æ:/// address of the chain head: æ:///<space>/head#<hash12> */
+      get ae() { return head ? "æ:///" + space + "/head#" + head.slice(0, 12) : null; },
+      space,
       el,
       doctrine: "Many agents. One principal.",
     };
     return api;
   }
-  root.PAEGR = { create, version: "0.1.0" };
+  root.PAEGR = { create, version: "0.2.0" };
 })(typeof window !== "undefined" ? window : globalThis);
