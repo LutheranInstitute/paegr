@@ -1,0 +1,42 @@
+name: væwport core
+on:
+  push: { branches: [main, vaewport-core] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Rust toolchain (pinned in core/rust-toolchain.toml)
+        working-directory: core
+        run: rustup toolchain install 1.101.0 --profile minimal --target wasm32-unknown-unknown
+      - name: cargo test (vectores byte a byte vs paegr.js)
+        working-directory: core
+        run: cargo test --locked
+      - name: no_std check
+        working-directory: core
+        run: cargo rustc --lib --no-default-features --crate-type=rlib --locked
+      - name: Rebuild paegr_core.wasm and compare with the committed one
+        run: |
+          cp paegr_core.wasm /tmp/committed.wasm
+          sh core/build.sh
+          sha256sum /tmp/committed.wasm paegr_core.wasm
+          cmp /tmp/committed.wasm paegr_core.wasm
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Vectors still match paegr.js 0.1.0 and 0.3.0 (node)
+        run: |
+          git show 3fe1e2c:paegr.js > /tmp/paegr-0.1.0.js
+          git show 2b220cd:paegr.js > /tmp/paegr-0.3.0.js
+          cp tests/vectors.json /tmp/vectors.committed.json
+          node tests/gen-vectors.mjs /tmp/paegr-0.1.0.js /tmp/paegr-0.3.0.js
+          cmp /tmp/vectors.committed.json tests/vectors.json
+      - name: paegr.js glue (WASM + JS fallback) vs vectors
+        run: node tests/node-glue.mjs
+      - name: Headless browser (WASM, sin WebAssembly, sin JS; 0 otros orígenes)
+        run: |
+          npm i --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium
+          node tests/browser.mjs

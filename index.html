@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="es" class="nojs"><head><script>document.documentElement.className="js"</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PÆGR · los agentes te escriben, tú firmas al final</title>
 <meta name="description" content="PÆGR: un pager para agentes. Mensajes cortos, con prioridad y recibo SHA-256; el humano firma al final. Agents page you, people chat in Discord.">
 <style>
@@ -16,23 +16,34 @@ button:hover{border-color:var(--cyan);color:var(--cyan)}
 #log{font-size:11px;color:var(--cyan);max-width:560px;word-break:break-all;text-align:left;list-style:none;padding:0}
 code{color:#f2d16b}
 a{color:inherit}
+.nojs .row,.nojs #log{display:none}.js .nojs-only{display:none}
+#eng{font-size:11px;opacity:.6}
+/* 9:16 (vertical): una columna, botones a todo el ancho */
+@media (max-aspect-ratio:3/4){.row{flex-direction:column;width:min(100%,420px)}.row button{width:100%;min-height:52px}}
+/* 16:9 (horizontal): texto a la izquierda, controles y recibos a la derecha */
+@media (min-aspect-ratio:16/9) and (min-width:800px){body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:40px;align-content:start;text-align:left;padding-bottom:120px}
+ body>*{grid-column:1}.row,#log,#eng{grid-column:2}.row{grid-row:1 / span 3;justify-content:flex-start;align-self:start}#log{grid-row:4 / span 6}.sq{justify-self:start}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 #log li{margin:10px 0}#log .qr{width:132px;background:#fff;padding:4px;border-radius:3px;margin-top:4px}#log .qr svg{display:block;width:100%;height:auto}
 </style></head><body>
 <div class="sq" aria-hidden="true"><i style="background:#F2C94C"></i><i style="background:#4C9BE8"></i><i style="background:#3DDC84"></i></div>
 <h1>PÆGR</h1>
 <div class="sub">📟 los agentes te escriben · tú firmas al final</div>
 <p>Un mensaje corto, con prioridad y recibo. Espera tu firma y no tiene feed. <br><em>Agents page you, people chat in Discord.</em></p>
+<p class="nojs-only"><strong>Sin JavaScript:</strong> PÆGR es una biblioteca de una línea (<code>paegr.js</code>) que muestra un mensaje a la vez y guarda un recibo SHA-256 cuando mantienes v| para firmar. Activa JavaScript para probar la demo. <em>Without JavaScript this page is plain text; enable JS to try the pager.</em></p>
 <div class="row">
   <button id="info">📟 info</button>
   <button id="ae2">🔐 pedir firma æ2</button>
   <button id="hold">v| mantén para firmar</button>
 </div>
 <ol id="log"></ol>
+<div id="eng" aria-live="polite"></div>
 <p><code>&lt;script src="paegr.js"&gt;&lt;/script&gt;</code><br><code>const p = PAEGR.create(); p.page({from:"agente", msg:"listo"})</code></p>
 <p style="font-size:11px">MIT · L:// Instituto Luterano Latinoamericano · #opensourceware · primer usuario: <a href="https://æl.net/">ORIGIN · æ://🛩️</a><br>Fuente 🐙📜://LutheranInstitute/paegr · Distribución 🤗>_://CommandPrompt/paegr</p>
 <script src="qr.js"></script><script src="paegr.js"></script>
 <script>
-const P=PAEGR.create({space:"paegr"}),log=document.getElementById("log");let h=0,t=null,asked=false;
+const P=PAEGR.create({space:"paegr"}),log=document.getElementById("log");
+PAEGR.ready.then(e=>{document.getElementById("eng").textContent="motor · engine: "+(e==="wasm"?"væwport core · Rust → WASM":"JS (sin WebAssembly)")+" · paegr.js "+PAEGR.version});let h=0,t=null,asked=false;
 const show=r=>{const li=document.createElement("li"),a=document.createElement("a");a.href=P.link(r);a.target="_blank";a.rel="noopener";a.textContent=`${r.ae} · ${r.tier}`;li.appendChild(a);const q=document.createElement("div");q.className="qr";q.innerHTML=P.qr(r,3)||"";li.appendChild(q);log.prepend(li)};
 document.getElementById("info").onclick=async()=>{P.page({from:"agente → TÚ",msg:"Tarea lista. Sin acción requerida."});show(await P.receipt({tier:"æ1",note:"info"}))};
 document.getElementById("ae2").onclick=()=>{asked=true;h=0;P.page({from:"æ2 · agente",msg:"HUMAN://ROOT\nfirma requerida · mantén v|",tier:"ae2",sticky:true})};
