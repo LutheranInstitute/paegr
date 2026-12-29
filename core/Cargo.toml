@@ -1,0 +1,23 @@
+[package]
+name = "paegr-core"
+version = "0.4.0"
+edition = "2021"
+license = "MIT"
+description = "PÆGR core: priority page queue, hold-to-sign gate and SHA-256 receipt chain byte-identical to paegr.js. No dependencies."
+repository = "https://github.com/LutheranInstitute/paegr"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = ["std"]
+std = []
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+debug = false

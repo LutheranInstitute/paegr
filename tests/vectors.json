@@ -1,0 +1,370 @@
+{
+ "generated_by": "tests/gen-vectors.mjs",
+ "t": "2026-12-29T08:00:00.000Z",
+ "cases": [
+  {
+   "version": "0.1.0",
+   "space": null,
+   "space_norm": null,
+   "genesis": "PÆGR · GENESIS · HUMAN://ROOT",
+   "t": "2026-12-29T08:00:00.000Z",
+   "payloads": [
+    "{}",
+    "{\"tier\":\"æ2\",\"authority\":\"principal · human hold\"}",
+    "{\"note\":\"info\",\"tier\":\"æ1\"}",
+    "{\"msg\":\"comillas \\\" barra \\\\ salto \\n tab \\t ctrl \\u0001 \\u001f sep   emoji 📟🛩️ ñ\"}",
+    "{\"nested\":{\"b\":2,\"a\":[1,\"x\",null,true,false,{\"z\":0}]},\"n2\":1e+21,\"f\":0.1,\"neg\":0,\"big\":12345678901234567000,\"small\":1e-7}",
+    "{\"2\":\"dos\",\"10\":\"diez\",\"b\":1,\"a\":0,\"01\":\"no-index\"}",
+    "{\"n\":99,\"t\":\"2000-01-01T00:00:00.000Z\"}",
+    "{\"space\":\"otro\",\"prev\":\"x\",\"hash\":\"y\"}",
+    "{\"keep\":\"ok\",\"arr\":[null,1]}",
+    "{\"ключ\":\"значение\",\"😀\":\"cara\",\"\":\"vacío\"}"
+   ],
+   "receipts": [
+    {
+     "hash": "02f3211d96fab314b555856e92a9c742f7004bc265c4523d5540becb0d9c9f25",
+     "prev": "aefa391ff22fca49c4750b27a67a6ab33290383e72de20d9f4ce294ed1cd6392",
+     "uri": "📟:///receipts/001",
+     "ae": null,
+     "json": "{\"n\":1,\"t\":\"2026-12-29T08:00:00.000Z\",\"prev\":\"aefa391ff22fca49c4750b27a67a6ab33290383e72de20d9f4ce294ed1cd6392\",\"hash\":\"02f3211d96fab314b555856e92a9c742f7004bc265c4523d5540becb0d9c9f25\"}"
+    },
+    {
+     "hash": "968bed30f5d99df77d1c0e1b743b12f5c27a22a16401412b175c39bf3d346901",
+     "prev": "02f3211d96fab314b555856e92a9c742f7004bc265c4523d5540becb0d9c9f25",
+     "uri": "📟:///receipts/002",
+     "ae": null,
+     "json": "{\"n\":2,\"t\":\"2026-12-29T08:00:00.000Z\",\"tier\":\"æ2\",\"authority\":\"principal · human hold\",\"prev\":\"02f3211d96fab314b555856e92a9c742f7004bc265c4523d5540becb0d9c9f25\",\"hash\":\"968bed30f5d99df77d1c0e1b743b12f5c27a22a16401412b175c39bf3d346901\"}"
+    },
+    {
+     "hash": "13afbe86af8013c9b19d473a600c11a1462ab76a3cb769c8e98365dad7607144",
+     "prev": "968bed30f5d99df77d1c0e1b743b12f5c27a22a16401412b175c39bf3d346901",
+     "uri": "📟:///receipts/003",
+     "ae": null,
+     "json": "{\"n\":3,\"t\":\"2026-12-29T08:00:00.000Z\",\"note\":\"info\",\"tier\":\"æ1\",\"prev\":\"968bed30f5d99df77d1c0e1b743b12f5c27a22a16401412b175c39bf3d346901\",\"hash\":\"13afbe86af8013c9b19d473a600c11a1462ab76a3cb769c8e98365dad7607144\"}"
+    },
+    {
+     "hash": "058b3bf6d2ace7269bfece35c371c0c9fae15b46fb0b7bdb53a5809f2f2510a4",
+     "prev": "13afbe86af8013c9b19d473a600c11a1462ab76a3cb769c8e98365dad7607144",
+     "uri": "📟:///receipts/004",
+     "ae": null,
+     "json": "{\"n\":4,\"t\":\"2026-12-29T08:00:00.000Z\",\"msg\":\"comillas \\\" barra \\\\ salto \\n tab \\t ctrl \\u0001 \\u001f sep   emoji 📟🛩️ ñ\",\"prev\":\"13afbe86af8013c9b19d473a600c11a1462ab76a3cb769c8e98365dad7607144\",\"hash\":\"058b3bf6d2ace7269bfece35c371c0c9fae15b46fb0b7bdb53a5809f2f2510a4\"}"
+    },
+    {
+     "hash": "f260f83cbbc8279f8737c88d1a0aa022cb2e06f7fca2ce2a8dd6e534b982fb21",
+     "prev": "058b3bf6d2ace7269bfece35c371c0c9fae15b46fb0b7bdb53a5809f2f2510a4",
+     "uri": "📟:///receipts/005",
+     "ae": null,
+     "json": "{\"n\":5,\"t\":\"2026-12-29T08:00:00.000Z\",\"nested\":{\"b\":2,\"a\":[1,\"x\",null,true,false,{\"z\":0}]},\"n2\":1e+21,\"f\":0.1,\"neg\":0,\"big\":12345678901234567000,\"small\":1e-7,\"prev\":\"058b3bf6d2ace7269bfece35c371c0c9fae15b46fb0b7bdb53a5809f2f2510a4\",\"hash\":\"f260f83cbbc8279f8737c88d1a0aa022cb2e06f7fca2ce2a8dd6e534b982fb21\"}"
+    },
+    {
+     "hash": "1427939a8403f8f325f0193841c096bb5d86782456d025a4071eb1838a431b75",
+     "prev": "f260f83cbbc8279f8737c88d1a0aa022cb2e06f7fca2ce2a8dd6e534b982fb21",
+     "uri": "📟:///receipts/006",
+     "ae": null,
+     "json": "{\"2\":\"dos\",\"10\":\"diez\",\"n\":6,\"t\":\"2026-12-29T08:00:00.000Z\",\"b\":1,\"a\":0,\"01\":\"no-index\",\"prev\":\"f260f83cbbc8279f8737c88d1a0aa022cb2e06f7fca2ce2a8dd6e534b982fb21\",\"hash\":\"1427939a8403f8f325f0193841c096bb5d86782456d025a4071eb1838a431b75\"}"
+    },
+    {
+     "hash": "ddba39416310ca11b8097b0d0f4b123e3d4badae3c186dcb8f4b638d92126b68",
+     "prev": "1427939a8403f8f325f0193841c096bb5d86782456d025a4071eb1838a431b75",
+     "uri": "📟:///receipts/099",
+     "ae": null,
+     "json": "{\"n\":99,\"t\":\"2000-01-01T00:00:00.000Z\",\"prev\":\"1427939a8403f8f325f0193841c096bb5d86782456d025a4071eb1838a431b75\",\"hash\":\"ddba39416310ca11b8097b0d0f4b123e3d4badae3c186dcb8f4b638d92126b68\"}"
+    },
+    {
+     "hash": "3ae1963587af9026e3d34a706e925c2b7470953d654db838f592c4be29dd2af0",
+     "prev": "ddba39416310ca11b8097b0d0f4b123e3d4badae3c186dcb8f4b638d92126b68",
+     "uri": "📟:///receipts/008",
+     "ae": null,
+     "json": "{\"n\":8,\"t\":\"2026-12-29T08:00:00.000Z\",\"space\":\"otro\",\"prev\":\"ddba39416310ca11b8097b0d0f4b123e3d4badae3c186dcb8f4b638d92126b68\",\"hash\":\"3ae1963587af9026e3d34a706e925c2b7470953d654db838f592c4be29dd2af0\"}"
+    },
+    {
+     "hash": "605808b2df6815711298005e64bbe198443648193ae2b7fe593d08cd8ddf0898",
+     "prev": "3ae1963587af9026e3d34a706e925c2b7470953d654db838f592c4be29dd2af0",
+     "uri": "📟:///receipts/009",
+     "ae": null,
+     "json": "{\"n\":9,\"t\":\"2026-12-29T08:00:00.000Z\",\"keep\":\"ok\",\"arr\":[null,1],\"prev\":\"3ae1963587af9026e3d34a706e925c2b7470953d654db838f592c4be29dd2af0\",\"hash\":\"605808b2df6815711298005e64bbe198443648193ae2b7fe593d08cd8ddf0898\"}"
+    },
+    {
+     "hash": "840f248a171bf64f217bdd5cddcd1a907869a1bca71ebf2f23a809330d81596d",
+     "prev": "605808b2df6815711298005e64bbe198443648193ae2b7fe593d08cd8ddf0898",
+     "uri": "📟:///receipts/010",
+     "ae": null,
+     "json": "{\"n\":10,\"t\":\"2026-12-29T08:00:00.000Z\",\"ключ\":\"значение\",\"😀\":\"cara\",\"\":\"vacío\",\"prev\":\"605808b2df6815711298005e64bbe198443648193ae2b7fe593d08cd8ddf0898\",\"hash\":\"840f248a171bf64f217bdd5cddcd1a907869a1bca71ebf2f23a809330d81596d\"}"
+    }
+   ]
+  },
+  {
+   "version": "0.1.0",
+   "space": "Origin Space!",
+   "space_norm": null,
+   "genesis": "GENESIS·otro 🌱",
+   "t": "2026-12-29T08:00:00.000Z",
+   "payloads": [
+    "{}",
+    "{\"tier\":\"æ2\",\"authority\":\"principal · human hold\"}",
+    "{\"note\":\"info\",\"tier\":\"æ1\"}",
+    "{\"msg\":\"comillas \\\" barra \\\\ salto \\n tab \\t ctrl \\u0001 \\u001f sep   emoji 📟🛩️ ñ\"}",
+    "{\"nested\":{\"b\":2,\"a\":[1,\"x\",null,true,false,{\"z\":0}]},\"n2\":1e+21,\"f\":0.1,\"neg\":0,\"big\":12345678901234567000,\"small\":1e-7}",
+    "{\"2\":\"dos\",\"10\":\"diez\",\"b\":1,\"a\":0,\"01\":\"no-index\"}",
+    "{\"n\":99,\"t\":\"2000-01-01T00:00:00.000Z\"}",
+    "{\"space\":\"otro\",\"prev\":\"x\",\"hash\":\"y\"}",
+    "{\"keep\":\"ok\",\"arr\":[null,1]}",
+    "{\"ключ\":\"значение\",\"😀\":\"cara\",\"\":\"vacío\"}"
+   ],
+   "receipts": [
+    {
+     "hash": "cdae01bc77e28b53c959f386a141be50c980fa922cfa1ff5a325b4e38bd58cc9",
+     "prev": "a3c14c0413c4e0ddaba759ae33baaa600b585e3e01b6c0901446c7a7c96cd93a",
+     "uri": "📟:///receipts/001",
+     "ae": null,
+     "json": "{\"n\":1,\"t\":\"2026-12-29T08:00:00.000Z\",\"prev\":\"a3c14c0413c4e0ddaba759ae33baaa600b585e3e01b6c0901446c7a7c96cd93a\",\"hash\":\"cdae01bc77e28b53c959f386a141be50c980fa922cfa1ff5a325b4e38bd58cc9\"}"
+    },
+    {
+     "hash": "2aa45d251a67198d44a1f856547f5d143ca4b79eac717dd2ba70d1fed99b56ce",
+     "prev": "cdae01bc77e28b53c959f386a141be50c980fa922cfa1ff5a325b4e38bd58cc9",
+     "uri": "📟:///receipts/002",
+     "ae": null,
+     "json": "{\"n\":2,\"t\":\"2026-12-29T08:00:00.000Z\",\"tier\":\"æ2\",\"authority\":\"principal · human hold\",\"prev\":\"cdae01bc77e28b53c959f386a141be50c980fa922cfa1ff5a325b4e38bd58cc9\",\"hash\":\"2aa45d251a67198d44a1f856547f5d143ca4b79eac717dd2ba70d1fed99b56ce\"}"
+    },
+    {
+     "hash": "6d99a637556e0854840a9ce23ba809f21404979b36630351eec300fd27044cfb",
+     "prev": "2aa45d251a67198d44a1f856547f5d143ca4b79eac717dd2ba70d1fed99b56ce",
+     "uri": "📟:///receipts/003",
+     "ae": null,
+     "json": "{\"n\":3,\"t\":\"2026-12-29T08:00:00.000Z\",\"note\":\"info\",\"tier\":\"æ1\",\"prev\":\"2aa45d251a67198d44a1f856547f5d143ca4b79eac717dd2ba70d1fed99b56ce\",\"hash\":\"6d99a637556e0854840a9ce23ba809f21404979b36630351eec300fd27044cfb\"}"
+    },
+    {
+     "hash": "0f6878ba81b4904e5e5f9f5f7a5efd62e04ddd088d225d2fecde345ed3f2a6b0",
+     "prev": "6d99a637556e0854840a9ce23ba809f21404979b36630351eec300fd27044cfb",
+     "uri": "📟:///receipts/004",
+     "ae": null,
+     "json": "{\"n\":4,\"t\":\"2026-12-29T08:00:00.000Z\",\"msg\":\"comillas \\\" barra \\\\ salto \\n tab \\t ctrl \\u0001 \\u001f sep   emoji 📟🛩️ ñ\",\"prev\":\"6d99a637556e0854840a9ce23ba809f21404979b36630351eec300fd27044cfb\",\"hash\":\"0f6878ba81b4904e5e5f9f5f7a5efd62e04ddd088d225d2fecde345ed3f2a6b0\"}"
+    },
+    {
+     "hash": "3768c842ffee47f19e2424633c65aadeef2b90870937d723b5ff43ca58f4d779",
+     "prev": "0f6878ba81b4904e5e5f9f5f7a5efd62e04ddd088d225d2fecde345ed3f2a6b0",
+     "uri": "📟:///receipts/005",
+     "ae": null,
+     "json": "{\"n\":5,\"t\":\"2026-12-29T08:00:00.000Z\",\"nested\":{\"b\":2,\"a\":[1,\"x\",null,true,false,{\"z\":0}]},\"n2\":1e+21,\"f\":0.1,\"neg\":0,\"big\":12345678901234567000,\"small\":1e-7,\"prev\":\"0f6878ba81b4904e5e5f9f5f7a5efd62e04ddd088d225d2fecde345ed3f2a6b0\",\"hash\":\"3768c842ffee47f19e2424633c65aadeef2b90870937d723b5ff43ca58f4d779\"}"
+    },
+    {
+     "hash": "006f78a26196e147c9a1efe0942bd61eea8341f6826f326d618f66f523a64adc",
+     "prev": "3768c842ffee47f19e2424633c65aadeef2b90870937d723b5ff43ca58f4d779",
+     "uri": "📟:///receipts/006",
+     "ae": null,
+     "json": "{\"2\":\"dos\",\"10\":\"diez\",\"n\":6,\"t\":\"2026-12-29T08:00:00.000Z\",\"b\":1,\"a\":0,\"01\":\"no-index\",\"prev\":\"3768c842ffee47f19e2424633c65aadeef2b90870937d723b5ff43ca58f4d779\",\"hash\":\"006f78a26196e147c9a1efe0942bd61eea8341f6826f326d618f66f523a64adc\"}"
+    },
+    {
+     "hash": "0f761d12849a6d1d858f28f789f5940cb9f4d5168342651a45e19a19d131c9b4",
+     "prev": "006f78a26196e147c9a1efe0942bd61eea8341f6826f326d618f66f523a64adc",
+     "uri": "📟:///receipts/099",
+     "ae": null,
+     "json": "{\"n\":99,\"t\":\"2000-01-01T00:00:00.000Z\",\"prev\":\"006f78a26196e147c9a1efe0942bd61eea8341f6826f326d618f66f523a64adc\",\"hash\":\"0f761d12849a6d1d858f28f789f5940cb9f4d5168342651a45e19a19d131c9b4\"}"
+    },
+    {
+     "hash": "ea6201dee17f9e27c7a87a57f0972009422c098e617ffc38b4a4d0e29727a4c2",
+     "prev": "0f761d12849a6d1d858f28f789f5940cb9f4d5168342651a45e19a19d131c9b4",
+     "uri": "📟:///receipts/008",
+     "ae": null,
+     "json": "{\"n\":8,\"t\":\"2026-12-29T08:00:00.000Z\",\"space\":\"otro\",\"prev\":\"0f761d12849a6d1d858f28f789f5940cb9f4d5168342651a45e19a19d131c9b4\",\"hash\":\"ea6201dee17f9e27c7a87a57f0972009422c098e617ffc38b4a4d0e29727a4c2\"}"
+    },
+    {
+     "hash": "5c2ab32fd0cce215f533837bf4a5245a5427a83ab275fd0ce421853e4f267a68",
+     "prev": "ea6201dee17f9e27c7a87a57f0972009422c098e617ffc38b4a4d0e29727a4c2",
+     "uri": "📟:///receipts/009",
+     "ae": null,
+     "json": "{\"n\":9,\"t\":\"2026-12-29T08:00:00.000Z\",\"keep\":\"ok\",\"arr\":[null,1],\"prev\":\"ea6201dee17f9e27c7a87a57f0972009422c098e617ffc38b4a4d0e29727a4c2\",\"hash\":\"5c2ab32fd0cce215f533837bf4a5245a5427a83ab275fd0ce421853e4f267a68\"}"
+    },
+    {
+     "hash": "23dbd599c26aa790af55a3f4e92d9105f975c3fc38c71f5f9af740dbcdaaf39c",
+     "prev": "5c2ab32fd0cce215f533837bf4a5245a5427a83ab275fd0ce421853e4f267a68",
+     "uri": "📟:///receipts/010",
+     "ae": null,
+     "json": "{\"n\":10,\"t\":\"2026-12-29T08:00:00.000Z\",\"ключ\":\"значение\",\"😀\":\"cara\",\"\":\"vacío\",\"prev\":\"5c2ab32fd0cce215f533837bf4a5245a5427a83ab275fd0ce421853e4f267a68\",\"hash\":\"23dbd599c26aa790af55a3f4e92d9105f975c3fc38c71f5f9af740dbcdaaf39c\"}"
+    }
+   ]
+  },
+  {
+   "version": "0.3.0",
+   "space": null,
+   "space_norm": "paegr",
+   "genesis": "PÆGR · GENESIS · HUMAN://ROOT",
+   "t": "2026-12-29T08:00:00.000Z",
+   "payloads": [
+    "{}",
+    "{\"tier\":\"æ2\",\"authority\":\"principal · human hold\"}",
+    "{\"note\":\"info\",\"tier\":\"æ1\"}",
+    "{\"msg\":\"comillas \\\" barra \\\\ salto \\n tab \\t ctrl \\u0001 \\u001f sep   emoji 📟🛩️ ñ\"}",
+    "{\"nested\":{\"b\":2,\"a\":[1,\"x\",null,true,false,{\"z\":0}]},\"n2\":1e+21,\"f\":0.1,\"neg\":0,\"big\":12345678901234567000,\"small\":1e-7}",
+    "{\"2\":\"dos\",\"10\":\"diez\",\"b\":1,\"a\":0,\"01\":\"no-index\"}",
+    "{\"n\":99,\"t\":\"2000-01-01T00:00:00.000Z\"}",
+    "{\"space\":\"otro\",\"prev\":\"x\",\"hash\":\"y\"}",
+    "{\"keep\":\"ok\",\"arr\":[null,1]}",
+    "{\"ключ\":\"значение\",\"😀\":\"cara\",\"\":\"vacío\"}"
+   ],
+   "receipts": [
+    {
+     "hash": "ab3f473163d76d8200b7f1612411085112380bbd57217db32615a614f829493a",
+     "prev": "aefa391ff22fca49c4750b27a67a6ab33290383e72de20d9f4ce294ed1cd6392",
+     "uri": "📟:///receipts/001",
+     "ae": "æ:///paegr/receipts/001#ab3f473163d7",
+     "json": "{\"n\":1,\"tier\":\"æ1\",\"space\":\"paegr\",\"t\":\"2026-12-29T08:00:00.000Z\",\"prev\":\"aefa391ff22fca49c4750b27a67a6ab33290383e72de20d9f4ce294ed1cd6392\",\"hash\":\"ab3f473163d76d8200b7f1612411085112380bbd57217db32615a614f829493a\"}"
+    },
+    {
+     "hash": "b951458d169546c3beb3fc807be43250d75cb7c76d685ddcfc972113706e431c",
+     "prev": "ab3f473163d76d8200b7f1612411085112380bbd57217db32615a614f829493a",
+     "uri": "📟:///receipts/002",
+     "ae": "æ:///paegr/receipts/002#b951458d1695",
+     "json": "{\"n\":2,\"tier\":\"æ2\",\"space\":\"paegr\",\"t\":\"2026-12-29T08:00:00.000Z\",\"authority\":\"principal · human hold\",\"prev\":\"ab3f473163d76d8200b7f1612411085112380bbd57217db32615a614f829493a\",\"hash\":\"b951458d169546c3beb3fc807be43250d75cb7c76d685ddcfc972113706e431c\"}"
+    },
+    {
+     "hash": "8d99d62887df84accf3a8d13351ecd8159192d7a3a7b6794ed149f3dca7013d7",
+     "prev": "b951458d169546c3beb3fc807be43250d75cb7c76d685ddcfc972113706e431c",
+     "uri": "📟:///receipts/003",
+     "ae": "æ:///paegr/receipts/003#8d99d62887df",
+     "json": "{\"n\":3,\"tier\":\"æ1\",\"space\":\"paegr\",\"t\":\"2026-12-29T08:00:00.000Z\",\"note\":\"info\",\"prev\":\"b951458d169546c3beb3fc807be43250d75cb7c76d685ddcfc972113706e431c\",\"hash\":\"8d99d62887df84accf3a8d13351ecd8159192d7a3a7b6794ed149f3dca7013d7\"}"
+    },
+    {
+     "hash": "1e7a9b20e18672d4922f7b6ada802b69357a0823b9ae7402652253044c8eb2c5",
+     "prev": "8d99d62887df84accf3a8d13351ecd8159192d7a3a7b6794ed149f3dca7013d7",
+     "uri": "📟:///receipts/004",
+     "ae": "æ:///paegr/receipts/004#1e7a9b20e186",
+     "json": "{\"n\":4,\"tier\":\"æ1\",\"space\":\"paegr\",\"t\":\"2026-12-29T08:00:00.000Z\",\"msg\":\"comillas \\\" barra \\\\ salto \\n tab \\t ctrl \\u0001 \\u001f sep   emoji 📟🛩️ ñ\",\"prev\":\"8d99d62887df84accf3a8d13351ecd8159192d7a3a7b6794ed149f3dca7013d7\",\"hash\":\"1e7a9b20e18672d4922f7b6ada802b69357a0823b9ae7402652253044c8eb2c5\"}"
+    },
+    {
+     "hash": "0144778054b1546a6d4a3300562c325f11356d09f8690b9659d8955c41e0f9b8",
+     "prev": "1e7a9b20e18672d4922f7b6ada802b69357a0823b9ae7402652253044c8eb2c5",
+     "uri": "📟:///receipts/005",
+     "ae": "æ:///paegr/receipts/005#0144778054b1",
+     "json": "{\"n\":5,\"tier\":\"æ1\",\"space\":\"paegr\",\"t\":\"2026-12-29T08:00:00.000Z\",\"nested\":{\"b\":2,\"a\":[1,\"x\",null,true,false,{\"z\":0}]},\"n2\":1e+21,\"f\":0.1,\"neg\":0,\"big\":12345678901234567000,\"small\":1e-7,\"prev\":\"1e7a9b20e18672d4922f7b6ada802b69357a0823b9ae7402652253044c8eb2c5\",\"hash\":\"0144778054b1546a6d4a3300562c325f11356d09f8690b9659d8955c41e0f9b8\"}"
+    },
+    {
+     "hash": "1fdb98dcd62977680f6a64cb3a6b735dc6f2b8c43534db4906e0c2c9d8700eee",
+     "prev": "0144778054b1546a6d4a3300562c325f11356d09f8690b9659d8955c41e0f9b8",
+     "uri": "📟:///receipts/006",
+     "ae": "æ:///paegr/receipts/006#1fdb98dcd629",
+     "json": "{\"2\":\"dos\",\"10\":\"diez\",\"n\":6,\"tier\":\"æ1\",\"space\":\"paegr\",\"t\":\"2026-12-29T08:00:00.000Z\",\"b\":1,\"a\":0,\"01\":\"no-index\",\"prev\":\"0144778054b1546a6d4a3300562c325f11356d09f8690b9659d8955c41e0f9b8\",\"hash\":\"1fdb98dcd62977680f6a64cb3a6b735dc6f2b8c43534db4906e0c2c9d8700eee\"}"
+    },
+    {
+     "hash": "ad1580be356cad6aec135d1c4a58ec7460526a4bb2a36d6143cb40e8185eea48",
+     "prev": "1fdb98dcd62977680f6a64cb3a6b735dc6f2b8c43534db4906e0c2c9d8700eee",
+     "uri": "📟:///receipts/099",
+     "ae": "æ:///paegr/receipts/099#ad1580be356c",
+     "json": "{\"n\":99,\"tier\":\"æ1\",\"space\":\"paegr\",\"t\":\"2000-01-01T00:00:00.000Z\",\"prev\":\"1fdb98dcd62977680f6a64cb3a6b735dc6f2b8c43534db4906e0c2c9d8700eee\",\"hash\":\"ad1580be356cad6aec135d1c4a58ec7460526a4bb2a36d6143cb40e8185eea48\"}"
+    },
+    {
+     "hash": "1110875ada51af1330543291352af7c7dfa45dc1a82fa04c3d88926887dcba3e",
+     "prev": "ad1580be356cad6aec135d1c4a58ec7460526a4bb2a36d6143cb40e8185eea48",
+     "uri": "📟:///receipts/008",
+     "ae": "æ:///paegr/receipts/008#1110875ada51",
+     "json": "{\"n\":8,\"tier\":\"æ1\",\"space\":\"otro\",\"t\":\"2026-12-29T08:00:00.000Z\",\"prev\":\"ad1580be356cad6aec135d1c4a58ec7460526a4bb2a36d6143cb40e8185eea48\",\"hash\":\"1110875ada51af1330543291352af7c7dfa45dc1a82fa04c3d88926887dcba3e\"}"
+    },
+    {
+     "hash": "5b4a6aa9da4055a2eb3b53a08a1769378099e41feefeaa0ed834bc8daed7cbb9",
+     "prev": "1110875ada51af1330543291352af7c7dfa45dc1a82fa04c3d88926887dcba3e",
+     "uri": "📟:///receipts/009",
+     "ae": "æ:///paegr/receipts/009#5b4a6aa9da40",
+     "json": "{\"n\":9,\"tier\":\"æ1\",\"space\":\"paegr\",\"t\":\"2026-12-29T08:00:00.000Z\",\"keep\":\"ok\",\"arr\":[null,1],\"prev\":\"1110875ada51af1330543291352af7c7dfa45dc1a82fa04c3d88926887dcba3e\",\"hash\":\"5b4a6aa9da4055a2eb3b53a08a1769378099e41feefeaa0ed834bc8daed7cbb9\"}"
+    },
+    {
+     "hash": "fa247d4a6c380bd06843bfdd9fb9d75df670202dbb385ee6583d0915e5ab174c",
+     "prev": "5b4a6aa9da4055a2eb3b53a08a1769378099e41feefeaa0ed834bc8daed7cbb9",
+     "uri": "📟:///receipts/010",
+     "ae": "æ:///paegr/receipts/010#fa247d4a6c38",
+     "json": "{\"n\":10,\"tier\":\"æ1\",\"space\":\"paegr\",\"t\":\"2026-12-29T08:00:00.000Z\",\"ключ\":\"значение\",\"😀\":\"cara\",\"\":\"vacío\",\"prev\":\"5b4a6aa9da4055a2eb3b53a08a1769378099e41feefeaa0ed834bc8daed7cbb9\",\"hash\":\"fa247d4a6c380bd06843bfdd9fb9d75df670202dbb385ee6583d0915e5ab174c\"}"
+    }
+   ]
+  },
+  {
+   "version": "0.3.0",
+   "space": "Origin Space!",
+   "space_norm": "origin-space-",
+   "genesis": "GENESIS·otro 🌱",
+   "t": "2026-12-29T08:00:00.000Z",
+   "payloads": [
+    "{}",
+    "{\"tier\":\"æ2\",\"authority\":\"principal · human hold\"}",
+    "{\"note\":\"info\",\"tier\":\"æ1\"}",
+    "{\"msg\":\"comillas \\\" barra \\\\ salto \\n tab \\t ctrl \\u0001 \\u001f sep   emoji 📟🛩️ ñ\"}",
+    "{\"nested\":{\"b\":2,\"a\":[1,\"x\",null,true,false,{\"z\":0}]},\"n2\":1e+21,\"f\":0.1,\"neg\":0,\"big\":12345678901234567000,\"small\":1e-7}",
+    "{\"2\":\"dos\",\"10\":\"diez\",\"b\":1,\"a\":0,\"01\":\"no-index\"}",
+    "{\"n\":99,\"t\":\"2000-01-01T00:00:00.000Z\"}",
+    "{\"space\":\"otro\",\"prev\":\"x\",\"hash\":\"y\"}",
+    "{\"keep\":\"ok\",\"arr\":[null,1]}",
+    "{\"ключ\":\"значение\",\"😀\":\"cara\",\"\":\"vacío\"}"
+   ],
+   "receipts": [
+    {
+     "hash": "39863f01aee7c83334740377362a484bff9bab22b80ae96e31cfe0702c5149d0",
+     "prev": "a3c14c0413c4e0ddaba759ae33baaa600b585e3e01b6c0901446c7a7c96cd93a",
+     "uri": "📟:///receipts/001",
+     "ae": "æ:///origin-space-/receipts/001#39863f01aee7",
+     "json": "{\"n\":1,\"tier\":\"æ1\",\"space\":\"origin-space-\",\"t\":\"2026-12-29T08:00:00.000Z\",\"prev\":\"a3c14c0413c4e0ddaba759ae33baaa600b585e3e01b6c0901446c7a7c96cd93a\",\"hash\":\"39863f01aee7c83334740377362a484bff9bab22b80ae96e31cfe0702c5149d0\"}"
+    },
+    {
+     "hash": "4661502c577e647136003c485b8c0d3eecdca95ae8e7f4493864bc43607d346c",
+     "prev": "39863f01aee7c83334740377362a484bff9bab22b80ae96e31cfe0702c5149d0",
+     "uri": "📟:///receipts/002",
+     "ae": "æ:///origin-space-/receipts/002#4661502c577e",
+     "json": "{\"n\":2,\"tier\":\"æ2\",\"space\":\"origin-space-\",\"t\":\"2026-12-29T08:00:00.000Z\",\"authority\":\"principal · human hold\",\"prev\":\"39863f01aee7c83334740377362a484bff9bab22b80ae96e31cfe0702c5149d0\",\"hash\":\"4661502c577e647136003c485b8c0d3eecdca95ae8e7f4493864bc43607d346c\"}"
+    },
+    {
+     "hash": "eed141a2d3face387596f6c9fb6ca9cc23fbc8736dbe297aaaf5b2f85ee54a7c",
+     "prev": "4661502c577e647136003c485b8c0d3eecdca95ae8e7f4493864bc43607d346c",
+     "uri": "📟:///receipts/003",
+     "ae": "æ:///origin-space-/receipts/003#eed141a2d3fa",
+     "json": "{\"n\":3,\"tier\":\"æ1\",\"space\":\"origin-space-\",\"t\":\"2026-12-29T08:00:00.000Z\",\"note\":\"info\",\"prev\":\"4661502c577e647136003c485b8c0d3eecdca95ae8e7f4493864bc43607d346c\",\"hash\":\"eed141a2d3face387596f6c9fb6ca9cc23fbc8736dbe297aaaf5b2f85ee54a7c\"}"
+    },
+    {
+     "hash": "2b368785ababd88d5ada8ed5a57239da9e3a8c5ba4bf64b2b709d181e8fa16fc",
+     "prev": "eed141a2d3face387596f6c9fb6ca9cc23fbc8736dbe297aaaf5b2f85ee54a7c",
+     "uri": "📟:///receipts/004",
+     "ae": "æ:///origin-space-/receipts/004#2b368785abab",
+     "json": "{\"n\":4,\"tier\":\"æ1\",\"space\":\"origin-space-\",\"t\":\"2026-12-29T08:00:00.000Z\",\"msg\":\"comillas \\\" barra \\\\ salto \\n tab \\t ctrl \\u0001 \\u001f sep   emoji 📟🛩️ ñ\",\"prev\":\"eed141a2d3face387596f6c9fb6ca9cc23fbc8736dbe297aaaf5b2f85ee54a7c\",\"hash\":\"2b368785ababd88d5ada8ed5a57239da9e3a8c5ba4bf64b2b709d181e8fa16fc\"}"
+    },
+    {
+     "hash": "acae739d63b9a6510b54008b6def87b6b127d787520d378f53168e191db879bc",
+     "prev": "2b368785ababd88d5ada8ed5a57239da9e3a8c5ba4bf64b2b709d181e8fa16fc",
+     "uri": "📟:///receipts/005",
+     "ae": "æ:///origin-space-/receipts/005#acae739d63b9",
+     "json": "{\"n\":5,\"tier\":\"æ1\",\"space\":\"origin-space-\",\"t\":\"2026-12-29T08:00:00.000Z\",\"nested\":{\"b\":2,\"a\":[1,\"x\",null,true,false,{\"z\":0}]},\"n2\":1e+21,\"f\":0.1,\"neg\":0,\"big\":12345678901234567000,\"small\":1e-7,\"prev\":\"2b368785ababd88d5ada8ed5a57239da9e3a8c5ba4bf64b2b709d181e8fa16fc\",\"hash\":\"acae739d63b9a6510b54008b6def87b6b127d787520d378f53168e191db879bc\"}"
+    },
+    {
+     "hash": "41dfa5841ecc87b7bf7398b2aa0b11d6f3d9a6525cb05896909eb8a9ba7d29b5",
+     "prev": "acae739d63b9a6510b54008b6def87b6b127d787520d378f53168e191db879bc",
+     "uri": "📟:///receipts/006",
+     "ae": "æ:///origin-space-/receipts/006#41dfa5841ecc",
+     "json": "{\"2\":\"dos\",\"10\":\"diez\",\"n\":6,\"tier\":\"æ1\",\"space\":\"origin-space-\",\"t\":\"2026-12-29T08:00:00.000Z\",\"b\":1,\"a\":0,\"01\":\"no-index\",\"prev\":\"acae739d63b9a6510b54008b6def87b6b127d787520d378f53168e191db879bc\",\"hash\":\"41dfa5841ecc87b7bf7398b2aa0b11d6f3d9a6525cb05896909eb8a9ba7d29b5\"}"
+    },
+    {
+     "hash": "405477f5d9592235a4b939f510e28044dd759b933e465fd4ed3e8c77191a8be2",
+     "prev": "41dfa5841ecc87b7bf7398b2aa0b11d6f3d9a6525cb05896909eb8a9ba7d29b5",
+     "uri": "📟:///receipts/099",
+     "ae": "æ:///origin-space-/receipts/099#405477f5d959",
+     "json": "{\"n\":99,\"tier\":\"æ1\",\"space\":\"origin-space-\",\"t\":\"2000-01-01T00:00:00.000Z\",\"prev\":\"41dfa5841ecc87b7bf7398b2aa0b11d6f3d9a6525cb05896909eb8a9ba7d29b5\",\"hash\":\"405477f5d9592235a4b939f510e28044dd759b933e465fd4ed3e8c77191a8be2\"}"
+    },
+    {
+     "hash": "888aaeb2cf89d9f9bb2452b317748708a24e80932c89470652ad06013adfdcc1",
+     "prev": "405477f5d9592235a4b939f510e28044dd759b933e465fd4ed3e8c77191a8be2",
+     "uri": "📟:///receipts/008",
+     "ae": "æ:///origin-space-/receipts/008#888aaeb2cf89",
+     "json": "{\"n\":8,\"tier\":\"æ1\",\"space\":\"otro\",\"t\":\"2026-12-29T08:00:00.000Z\",\"prev\":\"405477f5d9592235a4b939f510e28044dd759b933e465fd4ed3e8c77191a8be2\",\"hash\":\"888aaeb2cf89d9f9bb2452b317748708a24e80932c89470652ad06013adfdcc1\"}"
+    },
+    {
+     "hash": "072b3c128598b5ea7a52881c456875df2d32ace2ede42e24b0ca8059581fd892",
+     "prev": "888aaeb2cf89d9f9bb2452b317748708a24e80932c89470652ad06013adfdcc1",
+     "uri": "📟:///receipts/009",
+     "ae": "æ:///origin-space-/receipts/009#072b3c128598",
+     "json": "{\"n\":9,\"tier\":\"æ1\",\"space\":\"origin-space-\",\"t\":\"2026-12-29T08:00:00.000Z\",\"keep\":\"ok\",\"arr\":[null,1],\"prev\":\"888aaeb2cf89d9f9bb2452b317748708a24e80932c89470652ad06013adfdcc1\",\"hash\":\"072b3c128598b5ea7a52881c456875df2d32ace2ede42e24b0ca8059581fd892\"}"
+    },
+    {
+     "hash": "05fa7709d94f80a62ef3eedb322cd77bb5798ba8324f1361e22ae5c35672d77c",
+     "prev": "072b3c128598b5ea7a52881c456875df2d32ace2ede42e24b0ca8059581fd892",
+     "uri": "📟:///receipts/010",
+     "ae": "æ:///origin-space-/receipts/010#05fa7709d94f",
+     "json": "{\"n\":10,\"tier\":\"æ1\",\"space\":\"origin-space-\",\"t\":\"2026-12-29T08:00:00.000Z\",\"ключ\":\"значение\",\"😀\":\"cara\",\"\":\"vacío\",\"prev\":\"072b3c128598b5ea7a52881c456875df2d32ace2ede42e24b0ca8059581fd892\",\"hash\":\"05fa7709d94f80a62ef3eedb322cd77bb5798ba8324f1361e22ae5c35672d77c\"}"
+    }
+   ]
+  }
+ ]
+}
